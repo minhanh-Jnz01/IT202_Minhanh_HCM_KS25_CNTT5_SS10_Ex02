@@ -26,7 +26,7 @@ BEGIN
         VALUES
         (
             CONCAT('Patient ', i),
-            CONCAT('090', LPAD(i,8,'0')),
+            CONCAT('090', LPAD(i, 7, '0')),
             FLOOR(RAND() * 100) + 1,
             'Ho Chi Minh City'
         );
@@ -43,24 +43,30 @@ DELIMITER ;
 
 CALL SeedPatients();
 
-select * from patients
-limit 20;
+SELECT *
+FROM Patients
+LIMIT 20;
 
-explain
-select * from patients
-where phone = '0901';
+EXPLAIN
+SELECT *
+FROM Patients
+WHERE Phone = '0900000001';
 
-create index idx_phone
-on patients(phone);
+CREATE INDEX idx_phone
+ON Patients(Phone);
 
-explain
-select * from patients
-where phone = '0901';
+EXPLAIN
+SELECT *
+FROM Patients
+WHERE Phone = '0900000001';
 
-CALL SeedPatients();
--- Nhận xét
--- Có Index	SELECT nhanh nhưng INSERT chậm hơn và tốn thêm bộ nhớ
--- Không Index	INSERT nhanh hơn và ít tốn bộ nhớ nhưng SELECT chậm
+-- Nhận xét:
+-- Có INDEX:
+-- + SELECT nhanh hơn
+-- + Nhưng INSERT/UPDATE/DELETE chậm hơn
+-- + Tốn thêm bộ nhớ để lưu index
 
-
-
+-- Không có INDEX:
+-- + INSERT nhanh hơn
+-- + Ít tốn bộ nhớ hơn
+-- + Nhưng SELECT chậm hơn
